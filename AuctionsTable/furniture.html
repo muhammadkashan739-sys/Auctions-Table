@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Furniture Auctions - AuctionsTable</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap JS Bundle -->
+    <style>
+        /* Modern Dropdown Styles */
+        .main-nav .dropdown .dropdown-menu { 
+            display: none; 
+            position: absolute; 
+            left: 0; 
+            top: 100%; 
+            background: #02081a; 
+            list-style: none; 
+            padding: 10px; 
+            margin: 6px 0 0; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+            min-width: 180px; 
+            z-index: 2000;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .main-nav .dropdown.open .dropdown-menu { 
+            display: block; 
+        }
+
+        /* Card Image Aspect Ratio & Hover */
+        .card {
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #00d4ff;
+        }
+        .card img {
+            width: 100%;
+            height: 220px; /* Consistent height for grid alignment */
+            object-fit: cover; /* Prevents image stretching */
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .price-tag {
+            font-size: 1.1rem;
+            color: #00d4ff;
+            margin-bottom: 15px;
+            display: block;
+        }
+        /* --------------------- Responsive Navbar / Sidebar --------------------- */
+
+/* Desktop navbar visible only on md+ */
+.main-nav {
+    display: none;
+}
+@media (min-width: 768px) {
+    .main-nav {
+        display: block;
+    }
+}
+
+/* Mobile toggle button visible only on mobile */
+.btn-mobile-sidebar {
+    display: block;
+}
+@media (min-width: 768px) {
+    .btn-mobile-sidebar {
+        display: none;
+    }
+}
+
+/* Mobile sidebar (offcanvas) dark blue background */
+.offcanvas.offcanvas-start {
+    background-color: #001f4d; /* dark blue */
+    color: #ffffff;
+}
+
+/* Sidebar links */
+.offcanvas-body ul li a {
+    color: #00d4ff;
+    text-decoration: none;
+    padding: 8px 10px;
+    display: block;
+}
+.offcanvas-body ul li a:hover {
+    color: #ffffff;
+    background: rgba(255,255,255,0.1);
+}
+
+/* Desktop dropdown hidden initially */
+.main-nav .dropdown .dropdown-menu {
+    display: none;
+    position: absolute;
+    background: #02081a;
+    padding: 10px;
+    margin-top: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    min-width: 180px;
+    z-index: 2000;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.main-nav .dropdown.open .dropdown-menu {
+    display: block;
+}
+.main-nav .dropdown-menu li a {
+    color: #fff !important;
+    padding: 10px;
+    border-radius: 4px;
+    display: block;
+}
+.main-nav .dropdown-menu li a:hover {
+    color: #00d4ff !important;
+    background: rgba(0,212,255,0.1);
+}
+
+/* Table & hero section styling */
+.auction-table a, .section a, .btn-outline, .btn-small {
+    color: #00d4ff !important;
+    text-decoration: none !important;
+    transition: 0.3s ease;
+}
+.auction-table a:hover, .btn-outline:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 10px rgba(0, 212, 255,0.7);
+}
+.slide img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    filter: brightness(0.6);
+}
+.status-live {
+    color: #00ff88;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+.auction-table th {
+    color: #9ca3af;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+.auction-table td {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+    </style>
+</head>
+<body>
+
+                <header class="site-header">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="logo">
+            <h1>AuctionsTable</h1>
+        </div>
+
+        <!-- Mobile sidebar toggle -->
+        <button class="btn btn-primary d-md-none btn-mobile-sidebar" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar">
+            ☰ Menu
+        </button>
+
+        <!-- Desktop navbar -->
+        <nav class="main-nav d-none d-md-block">
+            <ul class="nav">
+                <li class="nav-item"><a href="index.html" class="nav-link ">Home</a></li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" id="nav-auctions">Auctions </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="auctions.html" class="dropdown-item">Live Lots</a></li>
+                        <li><a href="gallery.html" class="dropdown-item">Gallery</a></li>
+                        <li><a href="furniture.html" class="active" style="color: #00d4ff;">Furniture</a></li>
+                        <li><a href="paintings.html" class="dropdown-item">Paintings</a></li>
+                        <li><a href="collectibles.html" class="dropdown-item">Collectibles</a></li>
+                        <li><a href="jewelry.html" class="dropdown-item">Jewelry</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="completed-auctions.html" class="nav-link">Completed Auctions</a></li>
+                <li class="nav-item"><a href="create-account.html" class="nav-link">Create Account</a></li>
+                <li class="nav-item"><a href="place-bid.html" class="nav-link">Place Bid</a></li>
+                <li class="nav-item"><a href="#about-us" class="nav-link">About Us</a></li>
+                                <li class="nav-item"><a href="#login" class="nav-link btn-small" style="border: 1px solid #00d4ff; padding: 5px 15px; border-radius: 4px;">Login</a></li>
+
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Mobile sidebar offcanvas -->
+<div class="offcanvas offcanvas-start d-md-none" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="sidebarLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="auctions.html">Live Lots</a></li>
+            <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+            <li class="nav-item"><a class="nav-link" href="furniture.html" class="active" style="color: #00d4ff;">Furniture</a></li>
+            <li class="nav-item"><a class="nav-link" href="paintings.html">Paintings</a></li>
+            <li class="nav-item"><a class="nav-link" href="collectibles.html">Collectibles</a></li>
+            <li class="nav-item"><a class="nav-link" href="jewelry.html">Jewelry</a></li>
+            <li class="nav-item"><a class="nav-link" href="create-account.html">Create Account</a></li>
+            <li class="nav-item"><a class="nav-link" href="place-bid.html">Place Bid</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about-us">About Us</a></li>
+                            <li class="nav-item"><a href="#login" class="nav-link btn-small" style="border: 1px solid #00d4ff; padding: 5px 15px; border-radius: 4px;">Login</a></li>
+
+        </ul>
+    </div>
+</div>
+
+        </nav>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+        <h2 style="border-left: 4px solid #00d4ff; padding-left: 15px;">Furniture Department</h2>
+        <p style=" max-width:640px; color: #9ca3af; margin-top: 10px;">
+                  From Victorian antiques to mid-century modern statement pieces, discover furniture that defines a room.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container grid-4"> <div class="card">
+            <img src="img/Antique-Royal-Chair.webp" alt="Royal Chair">
+            <h3>Antique Royal Chair</h3>
+            <span class="price-tag">Starting at <strong>$300</strong></span>
+            <a href="place-bid.html" class="btn">Bid Now</a>
+        </div>
+
+        <div class="card">
+            <img src="img/Vintage-Wooden-Table.webp" alt="Wooden Table">
+            <h3>Vintage Wooden Table</h3>
+            <span class="price-tag">Starting at <strong>$450</strong></span>
+            <a href="place-bid.html" class="btn">Bid Now</a>
+        </div>
+
+        <div class="card">
+            <img src="img/Classic-Sofa-Set.jpg" alt="Sofa Set">
+            <h3>Classic Sofa Set</h3>
+            <span class="price-tag">Starting at <strong>$800</strong></span>
+            <a href="place-bid.html" class="btn">Bid Now</a>
+        </div>
+
+        <div class="card">
+            <img src="img/master-bedroom-7911528_1920.jpg" alt="Luxury Bed">
+            <h3>Luxury Master Bed</h3>
+            <span class="price-tag">Starting at <strong>$800</strong></span>
+            <a href="place-bid.html" class="btn">Bid Now</a>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="container footer-content">
+        <div class="footer-left">
+            <h3>AuctionsTable</h3>
+            <p>Your trusted partner for premium auctions.</p>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AuctionsTable. Academic eProject Demo.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const dd = document.querySelector('.dropdown');
+        const toggle = document.querySelector('.dropdown-toggle');
+
+        if (toggle) {
+            toggle.addEventListener('click', function (e) {
+                e.preventDefault();
+                dd.classList.toggle('open');
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (dd && !dd.contains(e.target)) dd.classList.remove('open');
+        });
+    });
+</script>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+</html>

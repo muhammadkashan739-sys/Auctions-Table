@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Blue Login/Signup Page</title>
+    <style>
+        /* Same as before */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            overflow: hidden; /* Prevent scrolling until login */
+        }
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #001122; /* Dark blue background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .login-container {
+            background: #002244; /* Slightly lighter dark blue */
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            width: 350px;
+            text-align: center;
+            color: white;
+            position: relative; /* For absolute positioning of close button */
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            left: 170px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            ah
+        }
+        .close-btn:hover {
+            color: #ff6666; /* Red on hover */
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        input {
+            width: 100%;
+            padding: 12px; /* Increased padding for better UX */
+            margin: 10px 0;
+            border: 1px solid #004466;
+            border-radius: 5px;
+            background-color: #003355;
+            color: white;
+            font-size: 16px;
+        }
+        input::placeholder {
+            color: #cccccc;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0077cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        .error {
+            color: #ff6666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .switch {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .switch a {
+            color: #00aaff;
+            text-decoration: none;
+        }
+        .switch a:hover {
+            text-decoration: underline;
+        }
+        .main-content {
+            display: none; /* Hidden until login */
+            padding: 20px;
+            text-align: center;
+        }
+        .main-content h1 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Overlay -->
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-container">
+            <button class="close-btn" onclick="closeOverlay()">×</button> <!-- Cross Button Top-Right -->
+            <div id="loginForm">
+                <h2>Login</h2>
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button onclick="login()">Login</button> <!-- Cancel button removed -->
+                <p id="loginError" class="error"></p>
+                <div class="switch">
+                    Don't have an account? <a href="#" onclick="showSignup()">Sign up</a>
+                </div>
+            </div>
+            <div id="signupForm" style="display: none;">
+                <h2>Sign Up</h2>
+                <input type="text" id="signupFullName" placeholder="Full Name" required>
+                <input type="email" id="signupEmail" placeholder="Email" required>
+                <input type="tel" id="signupPhone" placeholder="Phone Number" required>
+                <input type="password" id="signupPassword" placeholder="Password" required>
+                <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                <button onclick="signup()">Sign Up</button> <!-- Cancel button removed -->
+                <p id="signupError" class="error"></p>
+                <div class="switch">
+                    Already have an account? <a href="#" onclick="showLogin()">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (Hidden until login) -->
+    <div id="mainContent" class="main-content">
+        <h1>Welcome to the Site!</h1>
+        <p>This is the main content. It was hidden until you logged in.</p>
+        <!-- Add your actual site content here -->
+    </div>
+
+    <script>
+        // Simple in-memory user storage (for demo only; use a database in real app)
+        let users = [{ email: 'admin@example.com', password: 'password', fullName: 'Admin User', phone: '1234567890' }]; // Pre-existing user
+
+        function showSignup() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('signupForm').style.display = 'block';
+        }
+
+        function showLogin() {
+            document.getElementById('signupForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+        }
+
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const error = document.getElementById('loginError');
+
+            const user = users.find(u => u.email === email && u.password === password);
+            if (user) {
+                // Hide overlay and show main content
+                document.getElementById('loginOverlay').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                document.body.style.overflow = 'auto'; // Allow scrolling now
+            } else {
+                error.textContent = 'Invalid email or password.';
+            }
+        }
+
+        function signup() {
+            const fullName = document.getElementById('signupFullName').value;
+            const email = document.getElementById('signupEmail').value;
+            const phone = document.getElementById('signupPhone').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const error = document.getElementById('signupError');
+
+            if (password !== confirmPassword) {
+                error.textContent = 'Passwords do not match.';
+                return;
+            }
+            if (users.some(u => u.email === email)) {
+                error.textContent = 'Email already exists.';
+                return;
+            }
+            // Add new user
+            users.push({ fullName, email, phone, password });
+            alert('Signup successful! You can now log in.');
+            showLogin(); // Switch back to login
+        }
+
+        // Function for Close button (forms clear karne ki zaroorat nahi, sirf overlay hide)
+        function closeOverlay() {
+            document.getElementById('loginOverlay').style.display = 'none';
+            // Optional: Agar chahiye toh alert add karo
+            // alert('Overlay closed. Refresh to try again.');
+        }
+    </script>
+</body>
+</html>
